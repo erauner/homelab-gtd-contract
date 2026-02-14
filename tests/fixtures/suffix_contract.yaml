@@ -1,0 +1,74 @@
+parse_cases:
+  - name: "Work -"
+    width: 3
+    expected: "sss"
+  - name: "Work --"
+    width: 3
+    expected: "sss"
+  - name: "Work ="
+    width: 3
+    expected: "ppp"
+  - name: "Work =="
+    width: 3
+    expected: "ppp"
+  - name: "Work =-"
+    width: 3
+    expected: "pss"
+  - name: "Work -="
+    width: 3
+    expected: "spp"
+  - name: "Work =--"
+    width: 3
+    expected: "pss"
+  - name: "Work -=-"
+    width: 3
+    expected: "sps"
+  - name: "Section ="
+    width: 2
+    expected: "pp"
+  - name: "Section -"
+    width: 2
+    expected: "ss"
+  - name: "Task ="
+    width: 1
+    expected: "p"
+  - name: "Task -"
+    width: 1
+    expected: "s"
+  - name: "Inbox"
+    width: 3
+    inbox_type: "sp"
+    expected: "spp"
+  - name: "No suffix"
+    width: 3
+    expected: null
+
+project_detection_cases:
+  - name: "Taxes -"
+    expected: true
+  - name: "Taxes ="
+    expected: true
+  - name: "Taxes =-"
+    expected: true
+  - name: "Taxes -=-"
+    expected: true
+  - name: "Taxes"
+    expected: false
+  - name: ""
+    expected: false
+  - name: null
+    expected: false
+
+normalize_cases:
+  - type_str: "s"
+    width: 3
+    expected: "sss"
+  - type_str: "sp"
+    width: 3
+    expected: "spp"
+  - type_str: "spp"
+    width: 2
+    expected: "sp"
+  - type_str: null
+    width: 3
+    expected: null
